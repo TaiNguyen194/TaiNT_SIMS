@@ -1,0 +1,57 @@
+@model IEnumerable<SIMS.Domain.Entities.Course>
+
+@{
+    ViewData["Title"] = "Lecturer Portal - Assigned Courses";
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="mt-2 text-dark fw-bold"><i class="bi bi-easel-fill text-primary me-2"></i>Lecturer Portal</h1>
+            <p class="text-muted mb-0">Manage your assigned courses and enter student grades</p>
+        </div>
+        <span class="badge bg-dark text-white px-3 py-2">Assigned Courses: @Model.Count()</span>
+    </div>
+
+    <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-dark text-white py-3">
+            <h5 class="mb-0 text-white"><i class="bi bi-table text-primary me-2"></i>Assigned Courses List</h5>
+        </div>
+        <div class="card-body">
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info mb-0">You have not been assigned any courses yet.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Course Code</th>
+                                <th>Course Title</th>
+                                <th>Credits</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var course in Model)
+                            {
+                                <tr>
+                                    <td><span class="badge bg-dark">@course.Code</span></td>
+                                    <td class="fw-bold text-dark">@course.Title</td>
+                                    <td>@course.Credits</td>
+                                    <td class="text-end">
+                                        <a asp-action="CourseGrades" asp-route-id="@course.Id" class="btn btn-sm btn-primary">
+                                            <i class="bi bi-pencil-square me-1"></i> Enter Grades
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

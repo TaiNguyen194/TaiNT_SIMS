@@ -1,0 +1,146 @@
+@model SIMS.Web.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Create Account";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+            <div class="card border-0 shadow-lg overflow-hidden" style="border-radius: 1rem;">
+                <div class="p-4 text-white" style="background: linear-gradient(135deg, #000000 0%, #0B1120 60%, #1D4ED8 100%);">
+                    <span class="badge bg-primary text-white text-uppercase mb-2 px-3 py-1">SIMS Registration</span>
+                    <h2 class="fw-bold text-white mb-1">Create New Account</h2>
+                    <p class="text-white-50 mb-0 small">Register as a Student, Lecturer, or Parent</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5 bg-white">
+                    <form asp-action="Register" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="Role" class="form-label fw-bold text-dark small text-uppercase">Account Type</label>
+                            <select asp-for="Role" id="registerRoleSelect" class="form-select border-dark-subtle fw-semibold">
+                                <option value="Student">Student Account</option>
+                                <option value="Faculty">Lecturer Account</option>
+                                <option value="Parent">Parent Account</option>
+                            </select>
+                            <span asp-validation-for="Role" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FirstName" class="form-label fw-semibold text-dark">First Name</label>
+                                <input asp-for="FirstName" class="form-control" placeholder="John" />
+                                <span asp-validation-for="FirstName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="LastName" class="form-label fw-semibold text-dark">Last Name</label>
+                                <input asp-for="LastName" class="form-control" placeholder="Doe" />
+                                <span asp-validation-for="LastName" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold text-dark">Email Address</label>
+                            <input asp-for="Email" class="form-control" placeholder="name@edu.vn" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Student / Parent Student ID -->
+                        <div class="mb-3" id="studentCodeGroup">
+                            <label asp-for="StudentCode" id="studentCodeLabel" class="form-label fw-semibold text-dark">Student ID</label>
+                            <input asp-for="StudentCode" class="form-control" placeholder="e.g. SE12345" />
+                            <div class="form-text" id="studentCodeHelp">Enter your assigned Student ID.</div>
+                            <span asp-validation-for="StudentCode" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Department (Student & Faculty) -->
+                        <div class="mb-3" id="departmentGroup">
+                            <label asp-for="DepartmentId" class="form-label fw-semibold text-dark">Department</label>
+                            <select asp-for="DepartmentId" class="form-select" asp-items="ViewBag.Departments"></select>
+                            <span asp-validation-for="DepartmentId" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Parent Fields -->
+                        <div class="row d-none" id="parentFieldsGroup">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Relationship" class="form-label fw-semibold text-dark">Relationship to Student</label>
+                                <select asp-for="Relationship" class="form-select">
+                                    <option value="Father">Father</option>
+                                    <option value="Mother">Mother</option>
+                                    <option value="Guardian">Guardian</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="PhoneNumber" class="form-label fw-semibold text-dark">Phone Number</label>
+                                <input asp-for="PhoneNumber" class="form-control" placeholder="+84 900 000 000" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Password" class="form-label fw-semibold text-dark">Password</label>
+                                <input asp-for="Password" class="form-control" placeholder="Min. 6 characters" />
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="ConfirmPassword" class="form-label fw-semibold text-dark">Confirm Password</label>
+                                <input asp-for="ConfirmPassword" class="form-control" placeholder="Repeat password" />
+                                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+                            <i class="bi bi-person-plus-fill me-2"></i> Register Account
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <span class="text-muted small">Already have an account?</span>
+                        <a asp-action="Login" class="text-primary fw-semibold text-decoration-none small ms-1">Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const roleSelect = document.getElementById('registerRoleSelect');
+            const studentCodeGroup = document.getElementById('studentCodeGroup');
+            const studentCodeLabel = document.getElementById('studentCodeLabel');
+            const studentCodeHelp = document.getElementById('studentCodeHelp');
+            const departmentGroup = document.getElementById('departmentGroup');
+            const parentFieldsGroup = document.getElementById('parentFieldsGroup');
+
+            function updateFields() {
+                const role = roleSelect.value;
+                if (role === 'Student') {
+                    studentCodeGroup.classList.remove('d-none');
+                    studentCodeLabel.textContent = 'Student ID';
+                    studentCodeHelp.textContent = 'Enter your Student ID (e.g. SE99999).';
+                    departmentGroup.classList.remove('d-none');
+                    parentFieldsGroup.classList.add('d-none');
+                } else if (role === 'Faculty') {
+                    studentCodeGroup.classList.add('d-none');
+                    departmentGroup.classList.remove('d-none');
+                    parentFieldsGroup.classList.add('d-none');
+                } else if (role === 'Parent') {
+                    studentCodeGroup.classList.remove('d-none');
+                    studentCodeLabel.textContent = "Child's Student ID";
+                    studentCodeHelp.textContent = 'Enter the Student ID of your child to link accounts (e.g. SE12345).';
+                    departmentGroup.classList.add('d-none');
+                    parentFieldsGroup.classList.remove('d-none');
+                }
+            }
+
+            roleSelect.addEventListener('change', updateFields);
+            updateFields();
+        });
+    </script>
+}

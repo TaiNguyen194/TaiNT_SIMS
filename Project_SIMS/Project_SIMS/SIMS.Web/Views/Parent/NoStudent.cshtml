@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Parent Portal";
+}
+
+<div class="container py-5">
+    <div class="card border-0 shadow-sm p-5 text-center">
+        <i class="bi bi-exclamation-circle text-primary mb-3" style="font-size: 3rem;"></i>
+        <h3 class="fw-bold text-dark">No Linked Student Found</h3>
+        <p class="text-muted">@ViewBag.Message</p>
+        <div>
+            <a href="/" class="btn btn-primary">Return to Dashboard</a>
+        </div>
+    </div>
+</div>

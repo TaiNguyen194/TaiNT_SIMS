@@ -1,0 +1,83 @@
+@model SIMS.Application.DTOs.ParentDashboardDto
+
+@{
+    ViewData["Title"] = "Academic Progress";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4 text-dark fw-bold"><i class="bi bi-bar-chart-fill text-primary me-2"></i>Academic Progress</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a asp-action="Index">Parent Portal</a></li>
+        <li class="breadcrumb-item active">Academic Progress</li>
+    </ol>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h5 class="mb-0 text-white"><i class="bi bi-mortarboard-fill text-primary me-2"></i>@Model.StudentFullName (@Model.StudentCode)</h5>
+            <div class="d-flex align-items-center gap-2">
+                <a asp-action="ExportGradesCsv" class="btn btn-sm btn-outline-light">
+                    <i class="bi bi-download me-1"></i> Export CSV
+                </a>
+                <span class="badge bg-primary px-3 py-2">GPA: @(Model.GPA.HasValue ? Model.GPA.Value.ToString("0.00") : "N/A")</span>
+            </div>
+        </div>
+        <div class="card-body">
+            @if (!Model.Grades.Any())
+            {
+                <div class="alert alert-info mb-0">No academic records found for this student.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Semester</th>
+                                <th>Course Code</th>
+                                <th>Course Title</th>
+                                <th>Credits</th>
+                                <th>Final Grade</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Grades)
+                            {
+                                <tr>
+                                    <td>@item.SemesterName</td>
+                                    <td><span class="badge bg-dark">@item.CourseCode</span></td>
+                                    <td class="fw-bold text-dark">@item.CourseTitle</td>
+                                    <td>@item.Credits</td>
+                                    <td>
+                                        @if (item.Grade.HasValue)
+                                        {
+                                            <span class="fw-bold text-primary">@item.Grade.Value</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted fst-italic">Not graded yet</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (!item.Grade.HasValue)
+                                        {
+                                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary">In Progress</span>
+                                        }
+                                        else if (item.Grade >= 5.0)
+                                        {
+                                            <span class="badge bg-primary">Passed</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-dark">Not Passed</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

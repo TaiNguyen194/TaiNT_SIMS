@@ -1,0 +1,149 @@
+@model SIMS.Web.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Sign In";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card border-0 shadow-lg overflow-hidden" style="border-radius: 1rem;">
+                <!-- Black & Blue Header -->
+                <div class="p-4 text-white" style="background: linear-gradient(135deg, #000000 0%, #0B1120 60%, #1D4ED8 100%);">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="badge bg-primary text-white text-uppercase mb-2 px-3 py-1">SIMS Portal</span>
+                            <h2 class="fw-bold text-white mb-1">Account Sign In</h2>
+                            <p class="text-white-50 mb-0 small">Access Student, Lecturer, Parent, or Administrator portals</p>
+                        </div>
+                        <div class="rounded-circle bg-primary bg-opacity-25 p-3 d-none d-sm-flex">
+                            <i class="bi bi-shield-lock-fill fs-2 text-white"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4 p-md-5 bg-white">
+                    <!-- Role Tabs -->
+                    <label class="form-label fw-bold text-dark small text-uppercase mb-2">Select Portal Role</label>
+                    <div class="btn-group w-100 mb-4" role="group" aria-label="Portal Role">
+                        <button type="button" class="btn role-tab @(Model.SelectedRole == "Student" ? "btn-primary" : "btn-outline-dark")" data-role="Student">
+                            <i class="bi bi-mortarboard-fill me-1"></i> Student
+                        </button>
+                        <button type="button" class="btn role-tab @(Model.SelectedRole == "Faculty" ? "btn-primary" : "btn-outline-dark")" data-role="Faculty">
+                            <i class="bi bi-easel-fill me-1"></i> Lecturer
+                        </button>
+                        <button type="button" class="btn role-tab @(Model.SelectedRole == "Parent" ? "btn-primary" : "btn-outline-dark")" data-role="Parent">
+                            <i class="bi bi-people-fill me-1"></i> Parent
+                        </button>
+                        <button type="button" class="btn role-tab @(Model.SelectedRole == "All" || Model.SelectedRole == "Administrator" ? "btn-primary" : "btn-outline-dark")" data-role="All">
+                            <i class="bi bi-grid-fill me-1"></i> Admin / Any
+                        </button>
+                    </div>
+
+                    <form asp-action="Login" method="post">
+                        <input type="hidden" asp-for="SelectedRole" id="selectedRoleInput" />
+                        <input type="hidden" asp-for="ReturnUrl" />
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold text-dark">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark text-white border-dark"><i class="bi bi-envelope-fill"></i></span>
+                                <input asp-for="Email" id="loginEmail" class="form-control border-dark-subtle" placeholder="name@edu.vn" autocomplete="username" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-semibold text-dark">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark text-white border-dark"><i class="bi bi-key-fill"></i></span>
+                                <input asp-for="Password" id="loginPassword" class="form-control border-dark-subtle" placeholder="Enter your password" autocomplete="current-password" />
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input asp-for="RememberMe" class="form-check-input" />
+                                <label asp-for="RememberMe" class="form-check-label text-dark">Remember me</label>
+                            </div>
+                            <a asp-action="Register" class="text-primary fw-semibold text-decoration-none small">Create an account &rarr;</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fs-6 fw-bold">
+                            <i class="bi bi-box-arrow-in-right me-2"></i> Sign In
+                        </button>
+                    </form>
+
+                    <!-- Demo Quick Fill -->
+                    <hr class="my-4" />
+                    <div>
+                        <p class="text-muted small fw-bold text-uppercase mb-2"><i class="bi bi-lightning-charge-fill text-primary"></i> Quick Demo Accounts</p>
+                        <div class="row g-2">
+                            <div class="col-6 col-sm-3">
+                                <button type="button" class="btn btn-sm btn-outline-dark w-100 demo-fill" data-role="Student" data-email="student@edu.vn" data-pass="Student@123">
+                                    Student
+                                </button>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <button type="button" class="btn btn-sm btn-outline-dark w-100 demo-fill" data-role="Faculty" data-email="lecturer@edu.vn" data-pass="Lecturer@123">
+                                    Lecturer
+                                </button>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <button type="button" class="btn btn-sm btn-outline-dark w-100 demo-fill" data-role="Parent" data-email="parent@edu.vn" data-pass="Parent@123">
+                                    Parent
+                                </button>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <button type="button" class="btn btn-sm btn-outline-primary w-100 demo-fill" data-role="All" data-email="admin@edu.vn" data-pass="Admin@123">
+                                    Admin
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const roleTabs = document.querySelectorAll('.role-tab');
+            const roleInput = document.getElementById('selectedRoleInput');
+            const emailInput = document.getElementById('loginEmail');
+            const passInput = document.getElementById('loginPassword');
+
+            function setActiveRole(role) {
+                roleInput.value = role;
+                roleTabs.forEach(btn => {
+                    if (btn.dataset.role === role) {
+                        btn.classList.remove('btn-outline-dark');
+                        btn.classList.add('btn-primary');
+                    } else {
+                        btn.classList.remove('btn-primary');
+                        btn.classList.add('btn-outline-dark');
+                    }
+                });
+            }
+
+            roleTabs.forEach(btn => {
+                btn.addEventListener('click', () => setActiveRole(btn.dataset.role));
+            });
+
+            document.querySelectorAll('.demo-fill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setActiveRole(btn.dataset.role);
+                    emailInput.value = btn.dataset.email;
+                    passInput.value = btn.dataset.pass;
+                });
+            });
+        });
+    </script>
+}

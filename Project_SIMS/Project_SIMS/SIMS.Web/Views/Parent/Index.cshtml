@@ -1,0 +1,133 @@
+@model SIMS.Application.DTOs.ParentDashboardDto
+
+@{
+    ViewData["Title"] = "Parent Portal";
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="mt-2 text-dark fw-bold"><i class="bi bi-people-fill text-primary me-2"></i>Parent Portal</h1>
+            <p class="text-muted mb-0">Welcome back, <strong>@Model.ParentName</strong> (@Model.Relationship of @Model.StudentFullName)</p>
+        </div>
+        <span class="badge bg-dark text-white px-3 py-2">Student ID: @Model.StudentCode</span>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 text-white h-100" style="background: linear-gradient(135deg, #1D4ED8, #2563EB);">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase mb-1 text-white-50">Cumulative GPA</h6>
+                            <h2 class="mb-0 display-5 fw-bold text-white">@(Model.GPA.HasValue ? Model.GPA.Value.ToString("0.00") : "N/A")</h2>
+                        </div>
+                        <i class="bi bi-graph-up-arrow fs-1 opacity-50"></i>
+                    </div>
+                </div>
+                <div class="card-footer border-0 bg-black bg-opacity-25">
+                    <a asp-action="AcademicProgress" class="text-white text-decoration-none stretched-link small">View Academic Progress &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 bg-dark text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase mb-1 text-white-50">Completed Credits</h6>
+                            <h2 class="mb-0 display-5 fw-bold text-white">@Model.CompletedCredits</h2>
+                        </div>
+                        <i class="bi bi-award-fill fs-1 text-primary"></i>
+                    </div>
+                </div>
+                <div class="card-footer border-0 bg-white bg-opacity-10">
+                    <a asp-action="AcademicProgress" class="text-white text-decoration-none stretched-link small">View Transcript &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 bg-white border border-dark-subtle h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase mb-1 text-muted">Enrolled Courses</h6>
+                            <h2 class="mb-0 display-5 fw-bold text-dark">@Model.TotalEnrolledCourses</h2>
+                        </div>
+                        <i class="bi bi-journal-bookmark-fill fs-1 text-primary"></i>
+                    </div>
+                </div>
+                <div class="card-footer border-0 bg-light">
+                    <a asp-action="StudentProfile" class="text-primary fw-semibold text-decoration-none stretched-link small">View Student Profile &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white pt-4 pb-2 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 text-dark"><i class="bi bi-list-check text-primary me-2"></i>Recent Course Grades</h5>
+            <a asp-action="AcademicProgress" class="btn btn-sm btn-primary">Full Transcript</a>
+        </div>
+        <div class="card-body">
+            @if (!Model.Grades.Any())
+            {
+                <div class="alert alert-info mb-0">No course enrollments recorded yet.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Semester</th>
+                                <th>Course Code</th>
+                                <th>Course Title</th>
+                                <th>Credits</th>
+                                <th>Grade</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Grades)
+                            {
+                                <tr>
+                                    <td>@item.SemesterName</td>
+                                    <td><span class="badge bg-dark">@item.CourseCode</span></td>
+                                    <td class="fw-semibold text-dark">@item.CourseTitle</td>
+                                    <td>@item.Credits</td>
+                                    <td>
+                                        @if (item.Grade.HasValue)
+                                        {
+                                            <span class="fw-bold text-primary">@item.Grade.Value</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted fst-italic">Pending</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (!item.Grade.HasValue)
+                                        {
+                                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary">In Progress</span>
+                                        }
+                                        else if (item.Grade >= 5.0)
+                                        {
+                                            <span class="badge bg-primary">Passed</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-dark">Not Passed</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

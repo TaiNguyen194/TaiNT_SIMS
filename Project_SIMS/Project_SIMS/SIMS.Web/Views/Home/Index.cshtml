@@ -1,0 +1,181 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-dark mb-1">Dashboard</h2>
+        <div class="text-muted">Welcome to the Student Information Management System</div>
+    </div>
+    @if (!User.Identity!.IsAuthenticated)
+    {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to Portal
+        </a>
+    }
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 text-white h-100" style="background: linear-gradient(135deg, #1D4ED8, #2563EB);">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-1 text-white-50">Total Students</h6>
+                        <h2 class="mb-0 display-4 fw-bold text-white">@ViewBag.TotalStudents</h2>
+                    </div>
+                    <i class="fas fa-user-graduate fa-3x opacity-50"></i>
+                </div>
+            </div>
+            <div class="card-footer d-flex align-items-center justify-content-between border-0 bg-black bg-opacity-25">
+                <a class="text-white text-decoration-none stretched-link" href="/Students">View Details <i class="fas fa-angle-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 bg-dark text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-1 text-white-50">Total Courses</h6>
+                        <h2 class="mb-0 display-4 fw-bold text-white">@ViewBag.TotalCourses</h2>
+                    </div>
+                    <i class="fas fa-book fa-3x text-primary"></i>
+                </div>
+            </div>
+            <div class="card-footer d-flex align-items-center justify-content-between border-0 bg-white bg-opacity-10">
+                <a class="text-white text-decoration-none stretched-link" href="/Courses">View Details <i class="fas fa-angle-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-dark-subtle bg-white text-dark h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-1 text-muted">Total Lecturers</h6>
+                        <h2 class="mb-0 display-4 fw-bold text-dark">@ViewBag.TotalFaculties</h2>
+                    </div>
+                    <i class="fas fa-chalkboard-teacher fa-3x text-primary"></i>
+                </div>
+            </div>
+            <div class="card-footer d-flex align-items-center justify-content-between border-0 bg-light">
+                <a class="text-primary fw-semibold text-decoration-none stretched-link" href="/Faculty">Lecturer Portal <i class="fas fa-angle-right"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Portal Access -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="rounded-3 bg-primary text-white p-2 me-3"><i class="bi bi-mortarboard-fill fs-4"></i></div>
+                    <h5 class="mb-0 fw-bold">Student Portal</h5>
+                </div>
+                <p class="text-muted small mb-3">View your academic profile, register for courses, and track your GPA.</p>
+                <a href="/Account/Login?role=Student" class="btn btn-sm btn-outline-dark">Student Login &rarr;</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="rounded-3 bg-dark text-white p-2 me-3"><i class="bi bi-easel-fill fs-4 text-primary"></i></div>
+                    <h5 class="mb-0 fw-bold">Lecturer Portal</h5>
+                </div>
+                <p class="text-muted small mb-3">Access assigned courses, manage student rosters, and submit final grades.</p>
+                <a href="/Account/Login?role=Faculty" class="btn btn-sm btn-outline-dark">Lecturer Login &rarr;</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="rounded-3 bg-primary text-white p-2 me-3"><i class="bi bi-people-fill fs-4"></i></div>
+                    <h5 class="mb-0 fw-bold">Parent Portal</h5>
+                </div>
+                <p class="text-muted small mb-3">Monitor your child's enrolled courses, grades, and cumulative GPA.</p>
+                <a href="/Account/Login?role=Parent" class="btn btn-sm btn-outline-dark">Parent Login &rarr;</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white pb-0 border-0 pt-3">
+                <h5 class="card-title mb-0">Students by Department</h5>
+            </div>
+            <div class="card-body" style="min-height: 260px;">
+                <canvas id="departmentChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white pb-0 border-0 pt-3">
+                <h5 class="card-title mb-0">Recent Enrollments</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Student</th>
+                                <th>Course</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">No recent enrollments.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var ctx = document.getElementById('departmentChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Software Engineering', 'Business Administration', 'Graphic Design'],
+                datasets: [{
+                    data: [50, 30, 20],
+                    backgroundColor: [
+                        '#1D4ED8',
+                        '#0B0F19',
+                        '#60A5FA'
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#FFFFFF'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    });
+</script>
+}

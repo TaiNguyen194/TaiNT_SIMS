@@ -1,0 +1,65 @@
+@model SIMS.Application.DTOs.ParentDashboardDto
+
+@{
+    ViewData["Title"] = "Student Profile";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4 text-dark fw-bold"><i class="bi bi-person-badge-fill text-primary me-2"></i>Student Profile</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a asp-action="Index">Parent Portal</a></li>
+        <li class="breadcrumb-item active">Student Profile</li>
+    </ol>
+
+    <div class="row g-4">
+        <div class="col-xl-4">
+            <div class="card border-0 shadow-sm text-center p-4">
+                <div class="mx-auto mb-3 rounded-circle bg-dark text-white d-flex align-items-center justify-content-center" style="width: 110px; height: 110px;">
+                    <i class="bi bi-person-fill fs-1 text-primary"></i>
+                </div>
+                <h4 class="fw-bold text-dark mb-1">@Model.StudentFullName</h4>
+                <p class="text-muted mb-3">Undergraduate Student</p>
+                <span class="badge bg-primary px-3 py-2 mx-auto">Student ID: @Model.StudentCode</span>
+            </div>
+        </div>
+
+        <div class="col-xl-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0 text-white"><i class="bi bi-info-circle me-2 text-primary"></i>Student & Guardian Information</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold text-dark">Full Name</div>
+                        <div class="col-sm-8 text-muted">@Model.StudentFullName</div>
+                    </div>
+                    <hr />
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold text-dark">Student Email</div>
+                        <div class="col-sm-8 text-muted">@Model.StudentEmail</div>
+                    </div>
+                    <hr />
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold text-dark">Department</div>
+                        <div class="col-sm-8 text-muted">@Model.DepartmentName</div>
+                    </div>
+                    <hr />
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold text-dark">Date of Birth</div>
+                        <div class="col-sm-8 text-muted">@Model.DateOfBirth.ToString("dd/MM/yyyy")</div>
+                    </div>
+                    <hr />
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold text-dark">Address</div>
+                        <div class="col-sm-8 text-muted">@Model.Address</div>
+                    </div>
+                    <hr />
+                    <div class="row">
+                        <div class="col-sm-4 fw-bold text-dark">Linked Guardian</div>
+                        <div class="col-sm-8 text-muted">@Model.ParentName (@Model.Relationship) &bull; @Model.PhoneNumber</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
