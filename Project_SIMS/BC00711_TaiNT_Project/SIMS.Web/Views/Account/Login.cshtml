@@ -41,7 +41,7 @@
                         </button>
                     </div>
 
-                    <form asp-action="Login" method="post">
+                    <form asp-action="Login" method="post" id="loginForm">
                         <input type="hidden" asp-for="SelectedRole" id="selectedRoleInput" />
                         <input type="hidden" asp-for="ReturnUrl" />
 
@@ -61,14 +61,17 @@
                             <div class="input-group">
                                 <span class="input-group-text bg-dark text-white border-dark"><i class="bi bi-key-fill"></i></span>
                                 <input asp-for="Password" id="loginPassword" class="form-control border-dark-subtle" placeholder="Enter your password" autocomplete="current-password" />
+                                <button type="button" class="btn btn-outline-dark" id="togglePassword" title="Show / Hide Password">
+                                    <i class="bi bi-eye-fill" id="togglePasswordIcon"></i>
+                                </button>
                             </div>
                             <span asp-validation-for="Password" class="text-danger small"></span>
                         </div>
 
                         <div class="d-flex justify-content-between align-items-center mb-4">
                             <div class="form-check">
-                                <input asp-for="RememberMe" class="form-check-input" />
-                                <label asp-for="RememberMe" class="form-check-label text-dark">Remember me</label>
+                                <input asp-for="RememberMe" id="rememberMeCheck" class="form-check-input" />
+                                <label asp-for="RememberMe" class="form-check-label text-dark">Remember account &amp; password</label>
                             </div>
                             <a asp-action="Register" class="text-primary fw-semibold text-decoration-none small">Create an account &rarr;</a>
                         </div>
@@ -119,6 +122,11 @@
             const roleInput = document.getElementById('selectedRoleInput');
             const emailInput = document.getElementById('loginEmail');
             const passInput = document.getElementById('loginPassword');
+            const rememberCheck = document.getElementById('rememberMeCheck');
+            const loginForm = document.getElementById('loginForm');
+            const togglePasswordBtn = document.getElementById('togglePassword');
+            const togglePasswordIcon = document.getElementById('togglePasswordIcon');
+            const STORAGE_KEY = 'sims_saved_login';
 
             function setActiveRole(role) {
                 roleInput.value = role;
@@ -132,6 +140,41 @@
                     }
                 });
             }
+
+            // Restore saved account & password if present
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved && !emailInput.value) {
+                    const data = JSON.parse(saved);
+                    if (data.email) emailInput.value = data.email;
+                    if (data.password) passInput.value = data.password;
+                    if (data.role) setActiveRole(data.role);
+                    rememberCheck.checked = true;
+                }
+            } catch (e) { }
+
+            // Save or clear credentials on submit
+            loginForm.addEventListener('submit', function () {
+                try {
+                    if (rememberCheck.checked) {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                            role: roleInput.value,
+                            email: emailInput.value,
+                            password: passInput.value
+                        }));
+                    } else {
+                        localStorage.removeItem(STORAGE_KEY);
+                    }
+                } catch (e) { }
+            });
+
+            // Show / Hide password toggle
+            togglePasswordBtn.addEventListener('click', function () {
+                const isHidden = passInput.type === 'password';
+                passInput.type = isHidden ? 'text' : 'password';
+                togglePasswordIcon.classList.toggle('bi-eye-fill', !isHidden);
+                togglePasswordIcon.classList.toggle('bi-eye-slash-fill', isHidden);
+            });
 
             roleTabs.forEach(btn => {
                 btn.addEventListener('click', () => setActiveRole(btn.dataset.role));
